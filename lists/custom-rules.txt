@@ -47,3 +47,40 @@
 ! === Added 2026-12-30: Apple Spotlight / Siri / Safari suggestions ===
 ||pancake.apple.com^
 ||pancake.g.aaplimg.com^
+! === Added 2026-12-30: Alternate DNS / DoH Bypass & Companion Private Relay ===
+||mask-api.icloud.com^
+||mask-api.fe2.apple-dns.net^
+||apple-relay.fastly-edge.com^
+||doh.dns.apple.com^
+||doh-dns-apple-com.v.aaplimg.com^
+||cloudflare-dns.com^
+||dns.google^
+! === Added 2026-12-30: Safe / Low-Risk Telemetry, Ads & Crash Reporting ===
+||unagi-eu.amazon.com^
+||mshopandroidphone.triggers-v1.prod.mobile.weblab.a2z.com^
+||standard-1.eu-south-2.prod.adserver.pubtech.amazon.dev^
+||hesads-qa-pp.akamaized.net^
+||settings-win.data.microsoft.com^
+||waa-pa.clients6.google.com^
+||galaxywidget.srin-monetization.com^
+||log.samsunghrm.com^
+||vas.samsungapps.com^
+||shazam-events.cdn-apple.com^
+||settings.crashlytics.com^
+||o30969.ingest.us.sentry.io^
+||o162542.ingest.sentry.io^
+||k8s-sentry-sentry-dc7afdcb90-469077109.ap-south-1.elb.amazonaws.com^
+||events.meeshoapi.com^
+||events-prod.uni.cards^
+||events.zepto.co.in^
+||analytics.swiggy.com^
+||tracking.cheggout.com^
+||webtrack-brickstreetconnect-ao-prd.hsbc.com.hk^
+||k8s-producti-eventsin-829d6a972a-1052010764.ap-south-1.elb.amazonaws.com^
+||k8s-producti-eventsin-3ad8a65a31-511155449.ap-south-1.elb.amazonaws.com^
+||k8s-producti-eventsin-c0b4dedb5b-536949375.ap-south-1.elb.amazonaws.com^
+||btc-use2.mgmt.aibixby.com^
+! === Added 2026-12-30: Amazon Prime Video Arcus & Sony TV Erabu ===
+||arcus-uswest.amazon.com^
+||api.erabu.sony.tv^
+||metadata.erabu.sony.tv^
