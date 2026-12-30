@@ -1,0 +1,70 @@
+{
+  "sources": [
+    {
+      "name": "AdGuard DNS filter",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_1.txt",
+      "enabled": true
+    },
+    {
+      "name": "AdAway Default Blocklist",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_2.txt",
+      "enabled": false
+    },
+    {
+      "name": "hagezi.pro.plus",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/pro.plus.txt",
+      "enabled": false
+    },
+    {
+      "name": "hagezi.fake",
+      "url": "https://raw.githubusercontent.com/hagezi/dns-blocklists/main/adblock/fake.txt",
+      "enabled": true
+    },
+    {
+      "name": "developerdan.ads-and-tracking-extended",
+      "url": "https://www.github.developerdan.com/hosts/lists/ads-and-tracking-extended.txt",
+      "enabled": true
+    },
+    {
+      "name": "developerdan.amp-hosts-extended",
+      "url": "https://www.github.developerdan.com/hosts/lists/amp-hosts-extended.txt",
+      "enabled": true
+    },
+    {
+      "name": "developerdan.facebook-extended",
+      "url": "https://www.github.developerdan.com/hosts/lists/facebook-extended.txt",
+      "enabled": false
+    },
+    {
+      "name": "easyprivacy",
+      "url": "https://easylist.to/easylist/easyprivacy.txt",
+      "enabled": true
+    },
+    {
+      "name": "fanboy-annoyance",
+      "url": "https://secure.fanboy.co.nz/fanboy-annoyance.txt",
+      "enabled": true
+    },
+    {
+      "name": "OISD Blocklist Big",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_27.txt",
+      "enabled": true
+    },
+    {
+      "name": "Phishing Army",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_18.txt",
+      "enabled": true
+    },
+    {
+      "name": "AdGuard DNS Popup Hosts filter",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_59.txt",
+      "enabled": true
+    },
+    {
+      "name": "HaGeZi's Windows/Office Tracker Blocklist",
+      "url": "https://adguardteam.github.io/HostlistsRegistry/assets/filter_63.txt",
+      "enabled": true
+    }
+  ],
+  "allowlist_sources": []
+}

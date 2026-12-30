@@ -1,0 +1,49 @@
+! Custom AdGuard Home filtering rules & exclusions (verbatim snapshot from 2026-12-30)
+! Edit this file directly to add/remove custom blocks or @@||domain^ allowlist exceptions.
+@@||copilot.microsoft.com^
+||www.googleadservices.com^$important
+||dls-udc.dqa.samsung.com^$important
+||dcg.microsoft.com^$important
+||fitness.googleapis.com^$important
+||geller-pa.googleapis.com^$important
+||location.services.mozilla.com^$important
+||api-us1.mpay.samsung.com^$important
+||peoplestack-pa.googleapis.com^$important
+||connectivitycheck.gstatic.com^$important
+||catalog.gamepass.com^$important
+||abtest.di.atlas.samsung.com^$important
+||api.webengage.com^$important
+||sdk.out.usbla.net^$important
+||spot-pa.googleapis.com^$important
+||graph.facebook.com^$important
+||reports.crashlytics.com^$important
+||us-api.mcsvc.samsung.com^$important
+||l-0007.l-msedge.net^$important
+||connectivitycheck.android.com^$important
+||discuss.logseq.com^$important
+/^speechs.*-pa\.googleapis\.com$/
+||gos-api.gos-gsp.io^$important
+||fscdn.eppo.cloud^$important
+||config.edge.skype.com.trafficmanager.net^$important
+||geolocation.onetrust.com^$important
+||consent.trustarc.com^$important
+||imasdk.googleapis.com^$important
+||app.usercentrics.eu^$important
+||cookiebot.com^$important
+||perfopsrum.akamaized.net^$important
+@@||3gppnetwork.org^$important
+@@||jio.com^$important
+! === Added 2026-12-30: Safe / Low-Risk Telemetry ===
+||xp.apple.com^
+||xp.g.aaplimg.com^
+||mobile.useinsider.com^
+||o1069899.ingest.us.sentry.io^
+||api.mop.apps.samsung.com^
+||footprints-pa.googleapis.com^
+! === Added 2026-12-30: Apple iCloud Private Relay canary/proxy ===
+||mask.icloud.com^
+||mask-h2.icloud.com^
+||mask.apple-dns.net^
+! === Added 2026-12-30: Apple Spotlight / Siri / Safari suggestions ===
+||pancake.apple.com^
+||pancake.g.aaplimg.com^

@@ -1,0 +1,49 @@
+name: Build Combined AdGuard Blocklist
+
+on:
+  workflow_dispatch:
+  schedule:
+    # Run monthly on the 1st at 03:00 UTC (08:30 IST)
+    - cron: "0 3 1 * *"
+  push:
+    branches:
+      - main
+    paths-ignore:
+      - "dist/**"
+
+concurrency:
+  group: build-blocklist
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Build & validate combined blocklist
+        run: python scripts/build_blocklist.py --strict
+
+      - name: Commit updated list only if rules changed
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dist/adguard-combined.txt
+          if git diff --cached --quiet; then
+            echo "Combined blocklist unchanged; skipping commit."
+            exit 0
+          fi
+          git add dist/build-report.json
+          git commit -m "chore(lists): update combined AdGuard blocklist"
+          git pull --rebase origin main
+          git push
