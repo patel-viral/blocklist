@@ -84,3 +84,21 @@
 ||arcus-uswest.amazon.com^
 ||api.erabu.sony.tv^
 ||metadata.erabu.sony.tv^
+! === Added 2026-12-30: superadblocktest.com & adblock.turtlecute.org ===
+||ads.tiktok.com^
+||advertising.yandex.ru^
+||ads.huawei.com^
+||qevents.quora.com^
+||snap.licdn.com^
+||cdn.lr-ingest.com^
+||r.lr-ingest.com^
+||quantcast.com^
+||rudderstack.com^
+||snowplowanalytics.com^
+||connect.facebook.net^
+||widgets.pinterest.com^
+||clientstream.launchdarkly.com^
+||dai.google.com^
+||ssl.p.jwpcdn.com^
+||click.mailchimp.com^
+||ngfts.lge.com^
