@@ -2,7 +2,12 @@
 
 Python 3 (standard-library only) builder that fetches your configured AdGuard Home blocklists (and optional allowlists), normalizes hosts/domain/adblock formats, removes browser-only rules and duplicates, performs **lossless subdomain compression**, merges your custom block/allow rules from a separate file, and validates every emitted rule.
 
-## Directory Layout
+## Branch Layout
+
+- **`main` branch:** Source of truth — config (`lists/`), builder script (`scripts/`), and GitHub Actions workflow (`.github/workflows/build-blocklist.yml`). No generated output files are committed here.
+- **`release` branch:** Automatically published single-commit orphan branch containing only `adguard-combined.txt` and `build-report.json` (kept history-free with a single commit).
+
+## Directory Layout (`main`)
 
 ```text
 lists/
@@ -10,11 +15,8 @@ lists/
   custom-rules.txt      # Your custom block & allowlist rules (AdGuard Home syntax)
 scripts/
   build_blocklist.py    # Stdlib-only fetcher, normalizer, deduplicator, validator
-dist/
-  adguard-combined.txt  # Single combined blocklist to import in AdGuard Home
-  build-report.json     # Per-source metrics, validation status, SHA-256 checksum
 .github/workflows/
-  build-blocklist.yml   # GitHub Actions workflow (manual, 1st of month, push to main)
+  build-blocklist.yml   # Builds on manual run, 1st of month, or push to main -> publishes `release` branch
 ```
 
 ## Managing Lists
@@ -32,7 +34,7 @@ Edit `lists/custom-rules.txt` using standard [AdGuard Home DNS filtering syntax]
 - **Regex rule:** `/^speechs.*-pa\.googleapis\.com$/`
 - **Comments:** lines starting with `!`
 
-Custom rules are **always preserved verbatim** in their own section at the bottom of `dist/adguard-combined.txt`, and allowlist exceptions (`@@||...`) and `$badfilter` targets are protected during subdomain compression.
+Custom rules are **always preserved verbatim** in their own section at the bottom of `adguard-combined.txt`, and allowlist exceptions (`@@||...`) and `$badfilter` targets are protected during subdomain compression.
 
 ## Running Locally
 
@@ -40,20 +42,20 @@ Custom rules are **always preserved verbatim** in their own section at the botto
 python scripts/build_blocklist.py --strict
 ```
 
-Optional flags:
+Generated output lands in `dist/` (gitignored on `main`). Optional flags:
 - `--no-compress-subdomains` — keep redundant `||sub.example.com^` entries even when `||example.com^` is blocked
 - `--sources`, `--custom-rules`, `--output`, `--report` — override file paths
 
 ## GitHub Actions Schedule & AdGuard Home Import
 
-The workflow runs on:
+The workflow lives on `main` and runs on:
 - **Manual trigger** (`workflow_dispatch`)
 - **Monthly schedule** on the 1st of every month (`03:00 UTC` / `08:30 IST`)
-- **Any push to `main`** (ignoring `dist/**` so automated output commits don't loop)
+- **Any push to `main`**
 
-In **Settings → Actions → General → Workflow permissions**, ensure **Read and write permissions** is enabled.
+In **Settings → Actions → General → Workflow permissions**, ensure **Read and write permissions** is enabled so the workflow can push the `release` branch.
 
-Single raw URL to import in **AdGuard Home → Filters → DNS blocklists**:
+Permanent raw URL to import in **AdGuard Home → Filters → DNS blocklists**:
 ```text
-https://raw.githubusercontent.com/patel-viral/blocklist/main/dist/adguard-combined.txt
+https://raw.githubusercontent.com/patel-viral/blocklist/release/adguard-combined.txt
 ```

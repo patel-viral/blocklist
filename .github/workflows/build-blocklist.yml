@@ -8,8 +8,6 @@ on:
   push:
     branches:
       - main
-    paths-ignore:
-      - "dist/**"
 
 concurrency:
   group: build-blocklist
@@ -23,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - name: Check out repository
+      - name: Check out main branch
         uses: actions/checkout@v4
 
       - name: Set up Python
@@ -34,16 +32,31 @@ jobs:
       - name: Build & validate combined blocklist
         run: python scripts/build_blocklist.py --strict
 
-      - name: Commit updated list only if rules changed
+      - name: Publish single-commit orphan release branch
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
+          set -euo pipefail
+          REPO_URL="https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}.git"
+          BUILD_DIR="${RUNNER_TEMP}/release-out"
+          rm -rf "$BUILD_DIR"
+          mkdir -p "$BUILD_DIR"
+          cp dist/adguard-combined.txt dist/build-report.json "$BUILD_DIR/"
+
+          if git ls-remote --exit-code --heads "$REPO_URL" release >/dev/null 2>&1; then
+            EXISTING_DIR="${RUNNER_TEMP}/existing-release"
+            rm -rf "$EXISTING_DIR"
+            git clone --depth 1 --branch release "$REPO_URL" "$EXISTING_DIR"
+            if [ -f "$EXISTING_DIR/adguard-combined.txt" ] && cmp -s "$EXISTING_DIR/adguard-combined.txt" "$BUILD_DIR/adguard-combined.txt"; then
+              echo "release branch adguard-combined.txt unchanged; skipping push."
+              exit 0
+            fi
+          fi
+
+          cd "$BUILD_DIR"
+          git init -b release
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add dist/adguard-combined.txt
-          if git diff --cached --quiet; then
-            echo "Combined blocklist unchanged; skipping commit."
-            exit 0
-          fi
-          git add dist/build-report.json
-          git commit -m "chore(lists): update combined AdGuard blocklist"
-          git pull --rebase origin main
-          git push
+          git add adguard-combined.txt build-report.json
+          git commit -m "chore(release): publish combined AdGuard blocklist (${GITHUB_SHA::7})"
+          git push --force "$REPO_URL" release:release

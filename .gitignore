@@ -1,0 +1,4 @@
+# Generated locally; published automatically to the `release` branch by GitHub Actions
+dist/
+__pycache__/
+*.pyc
