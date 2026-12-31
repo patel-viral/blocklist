@@ -102,3 +102,5 @@
 ||ssl.p.jwpcdn.com^
 ||click.mailchimp.com^
 ||ngfts.lge.com^
+! === Added 2026-12-31 ===
+||weather-analytics-events.apple.com^
